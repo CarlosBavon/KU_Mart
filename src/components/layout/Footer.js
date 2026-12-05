@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icon from '../common/Icon';
+import Logo from '../common/Logo';
 
 const SELLER_URL = process.env.REACT_APP_SELLER_URL || '#';
 
@@ -8,10 +8,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Link to="/" className="brand brand-light">
-            <span className="brand-mark"><Icon name="bag" size={20} stroke={2} /></span>
-            <span className="brand-text"><strong>KU Mart</strong></span>
-          </Link>
+          <Logo light />
           <p>The safe marketplace for the Kenyatta University community. Buy, sell and swap with fellow students.</p>
           <span className="pill-outline">Pay with M-Pesa</span>
         </div>

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import Icon from '../common/Icon';
+import Logo from '../common/Logo';
 import { HOME_CATEGORIES, NAV_LINKS } from '../../utils/homeData';
 
 const SELLER_URL = process.env.REACT_APP_SELLER_URL || '#';
@@ -41,10 +42,7 @@ export default function Header() {
       </div>
 
       <div className="container main-bar">
-        <Link to="/" className="brand">
-          <span className="brand-mark"><Icon name="bag" size={20} stroke={2} /></span>
-          <span className="brand-text"><strong>KU Mart</strong><small>KENYATTA UNIVERSITY</small></span>
-        </Link>
+        <Logo tagline />
 
         <form className="searchbox" onSubmit={submit} role="search">
           <label className="select-wrap">

@@ -21,12 +21,16 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('kumart:logout', clear);
   }, [clear]);
 
-  const login = async (email, password) => {
+  // remember=true keeps the session across browser restarts (localStorage).
+  const login = async (email, password, remember = true) => {
     const res = await authApi.login({ email, password });
-    tokenStore.set(res.data.accessToken, res.data.refreshToken);
+    tokenStore.set(res.data.accessToken, res.data.refreshToken, remember);
     setUser(res.data.user);
     return res.data.user;
   };
+
+  // Used after email verification when the API returns a session directly.
+  const acceptSession = (u) => setUser(u);
 
   const logout = async () => {
     try { await authApi.logout(); } catch (e) { /* token may already be invalid */ }
@@ -34,7 +38,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, isAuthed: !!user }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, acceptSession, isAuthed: !!user }}>
       {children}
     </AuthContext.Provider>
   );

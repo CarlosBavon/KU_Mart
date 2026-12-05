@@ -4,15 +4,19 @@ const TOKEN_KEY = 'kumart_access';
 const REFRESH_KEY = 'kumart_refresh';
 
 export const tokenStore = {
-  get: () => localStorage.getItem(TOKEN_KEY),
-  getRefresh: () => localStorage.getItem(REFRESH_KEY),
-  set: (access, refresh) => {
-    localStorage.setItem(TOKEN_KEY, access);
-    if (refresh) localStorage.setItem(REFRESH_KEY, refresh);
+  // "Keep me signed in" -> localStorage, otherwise sessionStorage (cleared when the tab closes).
+  get: () => localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY),
+  getRefresh: () => localStorage.getItem(REFRESH_KEY) || sessionStorage.getItem(REFRESH_KEY),
+  set: (access, refresh, remember) => {
+    const keep = remember === undefined ? !!localStorage.getItem(TOKEN_KEY) || !sessionStorage.getItem(TOKEN_KEY) : remember;
+    const store = keep ? localStorage : sessionStorage;
+    const other = keep ? sessionStorage : localStorage;
+    other.removeItem(TOKEN_KEY); other.removeItem(REFRESH_KEY);
+    store.setItem(TOKEN_KEY, access);
+    if (refresh) store.setItem(REFRESH_KEY, refresh);
   },
   clear: () => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(REFRESH_KEY);
+    [localStorage, sessionStorage].forEach((st) => { st.removeItem(TOKEN_KEY); st.removeItem(REFRESH_KEY); });
   },
 };
 
